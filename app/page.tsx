@@ -1,22 +1,24 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Education from "@/components/Education";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { CareerTimeline } from "@/components/sections/CareerTimeline";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { EducationTimeline } from "@/components/sections/EducationTimeline";
+import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
+import { Footer } from "@/components/sections/Footer";
+import { GallerySection } from "@/components/sections/GallerySection";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { LeadershipSection } from "@/components/sections/LeadershipSection";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-surface text-fg">
-      <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Education />
-      <Contact />
+    <main id="content">
+      <HeroSection />
+      <AboutSection />
+      <CareerTimeline />
+      <ExpertiseSection />
+      <LeadershipSection />
+      <EducationTimeline />
+      <GallerySection />
+      <ContactSection />
       <Footer />
     </main>
   );

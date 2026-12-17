@@ -1,95 +1,128 @@
-import type { Metadata } from "next";
-import { Poppins, Sora } from "next/font/google";
-import CustomCursor from "@/components/CustomCursor";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import type { Metadata, Viewport } from "next";
+import { Inter, Playfair_Display } from "next/font/google";
+import { BackToTop } from "@/components/ui/BackToTop";
+import { DesktopSidebar } from "@/components/navigation/DesktopSidebar";
+import { MobileNavigation } from "@/components/navigation/MobileNavigation";
+import { NavigationProvider } from "@/components/providers/NavigationProvider";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { profile, SITE_URL } from "@/data/profile";
 import "./globals.css";
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
   display: "swap",
 });
 
-const sora = Sora({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sora",
+  weight: ["500", "600"],
+  variable: "--font-playfair",
   display: "swap",
 });
+
+const description =
+  "Explore Yogesh Khanal's professional journey, business development expertise, hospitality experience, leadership capabilities and academic background.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yogeshkhanal.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Yogesh Khanal | Business Development & Hospitality Leader",
+    default: "Yogesh Khanal | Business Development & Hospitality Professional",
     template: "%s | Yogesh Khanal",
   },
-  description:
-    "Hospitality and business development professional based in the United Kingdom. Experienced leader across premium hotels, private members' clubs, and client-facing business roles — currently Business Development Manager at ASL Management Services.",
+  description,
+  applicationName: "Yogesh Khanal",
+  authors: [{ name: profile.name, url: profile.linkedin }],
+  creator: profile.name,
   keywords: [
     "Yogesh Khanal",
-    "Business Development Manager",
-    "Hospitality Leadership",
-    "Front of House",
-    "Meetings and Events",
+    "Business Development",
+    "Hospitality",
     "United Kingdom",
     "ASL Management Services",
   ],
-  authors: [{ name: "Yogesh Khanal" }],
-  creator: "Yogesh Khanal",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: "https://yogeshkhanal.vercel.app",
-    siteName: "Yogesh Khanal Portfolio",
-    title: "Yogesh Khanal | Business Development & Hospitality Leader",
-    description:
-      "Hospitality and business development professional based in the United Kingdom — building relationships, leading teams, and delivering results.",
+    url: SITE_URL,
+    siteName: "Yogesh Khanal",
+    title: "Yogesh Khanal | Business Development & Hospitality Professional",
+    description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yogesh Khanal | Business Development & Hospitality Leader",
-    description:
-      "Hospitality and business development professional based in the United Kingdom — building relationships, leading teams, and delivering results.",
+    title: "Yogesh Khanal | Business Development & Hospitality Professional",
+    description,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
-const themeInitScript = `
-(function() {
-  try {
-    var stored = localStorage.getItem('yk-theme');
-    var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
-    var root = document.documentElement;
-    root.classList.remove('light', 'dark');
-    root.classList.add(theme);
-    root.style.colorScheme = theme;
-  } catch (e) {
-    document.documentElement.classList.add('dark');
-    document.documentElement.style.colorScheme = 'dark';
-  }
-})();
-`;
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
+    { media: "(prefers-color-scheme: dark)", color: "#10141C" },
+  ],
+};
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const themeInitScript = `(function(){try{var s=localStorage.getItem('yk-theme')||'system';var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;var r=s==='light'||s==='dark'?s:(dark?'dark':'light');var e=document.documentElement;e.classList.remove('light','dark');e.classList.add(r);e.style.colorScheme=r;}catch(err){}})();`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.currentRole,
+  url: SITE_URL,
+  sameAs: [profile.linkedin],
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "GB",
+  },
+  worksFor: {
+    "@type": "Organization",
+    name: profile.currentCompany,
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Bedfordshire",
+  },
+  knowsAbout: [
+    "Business development",
+    "Hospitality",
+    "Meetings and events",
+    "Food and beverage operations",
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth dark" suppressHydrationWarning>
-      <head>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${playfair.variable}`}
+    >
+      <body className="bg-canvas font-sans text-ink antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body
-        className={`${poppins.variable} ${sora.variable} font-sans antialiased`}
-      >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ThemeProvider>
-          <CustomCursor />
-          {children}
+          <NavigationProvider>
+            <a
+              href="#content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-sm focus:text-ink focus:shadow-nav"
+            >
+              Skip to content
+            </a>
+            <DesktopSidebar />
+            <MobileNavigation />
+            {children}
+            <BackToTop />
+          </NavigationProvider>
         </ThemeProvider>
       </body>
     </html>
