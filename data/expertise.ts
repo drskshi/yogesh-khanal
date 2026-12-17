@@ -68,7 +68,7 @@ export const expertise: Expertise[] = [
     title: "Meetings and Events",
     description:
       "Coordinating setup, suppliers and the team so an event runs to the plan agreed with the client.",
-    context: "Team Leader, Meetings and Events at InterContinental Hotels & Resorts.",
+    context: "Supervisor, Meetings and Events at InterContinental Hotels & Resorts.",
     icon: CalendarDays,
   },
   {

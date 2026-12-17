@@ -44,7 +44,7 @@ export const experiences: Experience[] = [
   {
     id: "intercontinental",
     company: "InterContinental Hotels & Resorts",
-    role: "Team Leader, Meetings and Events",
+    role: "Supervisor, Meetings and Events",
     start: { year: 2024, month: 2 },
     end: { year: 2025, month: 3 },
     summary:
